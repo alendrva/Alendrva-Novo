@@ -214,7 +214,7 @@ button:disabled{opacity:.6}
 const gHost = "www." + "gstatic.com";
 const base = "https://" + gHost + "/firebasejs/10.8.0/";
 const { initializeApp } = await import(base + "firebase-app.js");
-const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc } = await import(base + "firebase-firestore.js");
+const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, increment } = await import(base + "firebase-firestore.js");
 
 const app = initializeApp({
   apiKey: "AIzaSyDs9YMqTwf3F560hyXNRu8R6laLMMiGo_E",
@@ -228,11 +228,18 @@ const app = initializeApp({
 const db = getFirestore(app);
 const col = collection(db, "rezervacije_v2");
 const revCol = collection(db, "utisci_v2");
+const statDoc = doc(db, "statistika_v2", "ukupno");
 const NTFY = "alendrva_novo1107";
 const PIN = "1107";
 const MAX_CAP = 35;
 
-let list = [], reviews = [], open = false;
+let list = [], reviews = [], open = false, permStats = { wood: 0, cust: 0, money: 0 };
+
+onSnapshot(statDoc, snap => {
+  if (snap.exists()) permStats = snap.data();
+  updateStats();
+});
+  
 const el = i => document.getElementById(i);
 const today = () => new Date().toISOString().slice(0, 10);
 const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); return d.startsWith('381') ? '0' + d.slice(3) : d; };
@@ -253,14 +260,13 @@ onSnapshot(revCol, s => {
 });
 
 function updateStats() {
-  const doneList = list.filter(x => x.status === 'completed');
-  const totalWood = doneList.reduce((a, b) => a + Number(b.qty || 0), 0);
-  const totalCust = doneList.length;
-  const totalMoney = doneList.reduce((a, b) => a + (Number(b.qty || 0) * Number(b.rate || 1000)), 0);
+  const totalWood = Number(permStats.wood || 0);
+  const totalCust = Number(permStats.cust || 0);
+  const totalMoney = Number(permStats.money || 0);
   el('statWood').textContent = totalWood + ' m³';
   el('statCust').textContent = totalCust;
   if (el('adminStats')) {
-    el('adminStats').innerHTML = '<b>Urađeno ukupno:</b> ' + totalWood + ' m³ · <b>Usluženo mušterija:</b> ' + totalCust + ' · <b>Ukupna zarada:</b> ' + totalMoney.toLocaleString('sr-RS') + ' din';
+    el('adminStats').innerHTML = '<b>Trajno urađeno:</b> ' + totalWood + ' m³ · <b>Usluženo mušterija:</b> ' + totalCust + ' · <b>Ukupna zarada:</b> ' + totalMoney.toLocaleString('sr-RS') + ' din';
   }
 }
 
