@@ -336,16 +336,17 @@ refresh();
 const say = (i, s) => { el(i).innerHTML = '<div class="notice">' + s + '</div>'; };
 const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-async function notify(title, msg, prio = "high") {
+async function notify(title, msg) {
   try {
     const ntfyUrl = "https://" + "ntfy.sh/" + NTFY;
     await fetch(ntfyUrl, {
       method: "POST",
-      headers: { "Title": title, "Priority": prio },
-      body: msg
+      mode: "no-cors",
+      body: title + " - " + msg
     });
   } catch (e) {}
 }
+
 window.requestBooking = async () => {
   const btn = el('submitBtn');
   let b = {
@@ -418,16 +419,23 @@ window.confirmAlt = async id => { let b = list.find(x => x.id === id); await upd
 window.markDone = async id => {
   let b = list.find(x => x.id === id);
   if (!confirm('Označiti da je urađeno ' + b.qty + ' m³ za ' + b.name + '?')) return;
-  const prevDone = list.filter(x => x.status === 'completed').length;
+  const qtyNum = Number(b.qty || 0);
+  const earned = qtyNum * Number(b.rate || 1000);
   await updateDoc(doc(db, 'rezervacije_v2', id), { status: 'completed' });
-  const newCount = prevDone + 1;
+  await setDoc(statDoc, {
+    wood: increment(qtyNum),
+    cust: increment(1),
+    money: increment(earned)
+  }, { merge: true });
+  const newCount = Number(permStats.cust || 0) + 1;
   if (newCount % 100 === 0) {
     const alertTxt = '🎉 ČESTITAMO! ' + b.name + ' (' + b.village + ', tel: ' + b.phone + ') je vaša ' + newCount + '. URAĐENA MUŠTERIJA! Vreme je za nagradu!';
     el('milestoneAlert').innerHTML = '<div class="warn" style="font-size:16px;font-weight:700">' + alertTxt + '</div>';
-    await notify('🎉 ' + newCount + '. MUŠTERIJA!', alertTxt, "urgent");
+    await notify('🎉 ' + newCount + '. MUŠTERIJA!', alertTxt);
     alert(alertTxt);
   }
 };
+
 
 window.del = async id => { if (confirm('Trajno obrisati ovaj zapis?')) await deleteDoc(doc(db, 'rezervacije_v2', id)); };
 
