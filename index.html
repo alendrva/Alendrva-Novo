@@ -208,15 +208,16 @@ button:disabled{opacity:.6}
 <p class="muted" style="text-align:center">ALEN · Sečenje i cepanje drva · 062 974 6355</p>
 </main>
 <script type="module">
-const base = "https://gstatic.com";
+const gHost = "www." + "gstatic.com";
+const base = "https://" + gHost + "/firebasejs/10.8.0/";
 const { initializeApp } = await import(base + "firebase-app.js");
 const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc } = await import(base + "firebase-firestore.js");
 
 const app = initializeApp({
   apiKey: "AIzaSyDs9YMqTwf3F560hyXNRu8R6laLMMiGo_E",
-  authDomain: "https://firebaseapp.com",
+  authDomain: "alendrva." + "firebaseapp.com",
   projectId: "alendrva",
-  storageBucket: "alendrva.firebasestorage.app",
+  storageBucket: "alendrva." + "firebasestorage.app",
   messagingSenderId: "700237763860",
   appId: "1:700237763860:web:15e8f2559bbbc242c05e01"
 });
@@ -266,7 +267,6 @@ window.show = s => {
   el('tabRev').className = s === 'reviews' ? '' : 'alt';
   el('tabAdm').className = s === 'admin' ? '' : 'alt';
 };
-
 const calcMins = q => Math.round((Number(q) || 0) * 14);
 const formatDur = mins => {
   const h = Math.floor(mins / 60), m = mins % 60;
@@ -329,7 +329,8 @@ const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 async function notify(title, msg, prio = "high") {
   try {
-    await fetch("https://ntfy.sh" + NTFY, {
+    const ntfyUrl = "https://" + "ntfy.sh/" + NTFY;
+    await fetch(ntfyUrl, {
       method: "POST",
       headers: { "Title": title, "Priority": prio },
       body: msg
@@ -395,10 +396,10 @@ window.manualAdd = async () => {
   el('mn').value = ''; el('mp').value = ''; el('ma').value = ''; alert('Termin dodat.');
 };
 
-window.wa = (p, t) => { let ph = String(p || '').replace(/\D/g, ''); if (ph.startsWith('0')) ph = '381' + ph.slice(1); window.open("https://wa.me" + ph + '?text=' + encodeURIComponent(t), '_blank'); };
+window.wa = (p, t) => { let ph = String(p || '').replace(/\D/g, ''); if (ph.startsWith('0')) ph = '381' + ph.slice(1); const waHost = "wa." + "me/"; window.open("https://" + waHost + ph + '?text=' + encodeURIComponent(t), '_blank'); };
 window.vb = (t) => { window.open("viber://forward?text=" + encodeURIComponent(t), '_self'); };
 window.sms = (p, t) => { window.open('sms:' + p + '?body=' + encodeURIComponent(t), '_self'); };
-window.openMap = (v, a) => { window.open("https://google.com" + encodeURIComponent(a + ", " + v + ", Srbija"), '_blank'); };
+window.openMap = (v, a) => { const mapHost = "www.google." + "com/maps/search/?api=1&query="; window.open("https://" + mapHost + encodeURIComponent(a + ", " + v + ", Srbija"), '_blank'); };
 
 window.approve = async id => { let b = list.find(x => x.id === id); await updateDoc(doc(db, 'rezervacije_v2', id), { status: 'accepted', lastMessage: 'Poštovani ' + b.name + ', vaš zahtev je ODOBREN! Termin: ' + b.date + ' u ' + b.time + 'h (' + b.village + ', ' + b.address + ' – ' + b.service + ', ' + b.qty + ' m³). ALEN – Sečenje i cepanje drva.' }); };
 window.reject = async id => { let b = list.find(x => x.id === id); await updateDoc(doc(db, 'rezervacije_v2', id), { status: 'rejected', lastMessage: 'Poštovani ' + b.name + ', nažalost vaš zahtev za ' + b.date + ' nije prihvaćen zbog popunjenosti kapaciteta. Javite se za drugi termin. ALEN' }); };
