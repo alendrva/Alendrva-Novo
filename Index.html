@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALEN – Sečenje i cepanje drva</title>
+<style>
+body{margin:0;background:#f3f5f1;color:#18251c;font:16px system-ui}
+header{background:#203b2a;color:#fff;padding:22px 16px}
+header b{font-size:26px;letter-spacing:2px}
+header strong{display:block;color:#e5bd72;margin-top:6px;font-size:18px}
+.top-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.top-actions a{text-decoration:none;background:#fff;color:#203b2a;padding:8px 12px;border-radius:8px;font-weight:700;font-size:14px}
+.top-actions a.vb{background:#7360f2;color:#fff}
+.stats-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;background:rgba(255,255,255,.1);padding:10px;border-radius:10px;text-align:center}
+.stats-bar span{display:block;font-size:20px;font-weight:800;color:#e5bd72}
+.stats-bar small{font-size:12px;opacity:.9}
+main{max-width:760px;margin:auto;padding:14px}
+.card{background:#fff;border:1px solid #dce2da;border-radius:14px;padding:16px;margin:12px 0}
+h2{margin:0 0 12px;font-size:19px}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd4ca;border-radius:8px;font:inherit;box-sizing:border-box}
+button{background:#203b2a;color:#fff;border:0;border-radius:9px;padding:11px 14px;font:inherit;cursor:pointer;margin:5px 4px 5px 0;font-weight:600}
+button:disabled{opacity:.6}
+.alt{background:#e9eee8;color:#203b2a}
+.red{background:#a33b32}
+.wa{background:#1f7a44}
+.vb{background:#7360f2}
+.map{background:#2b6cb0}
+.done{background:#d97706}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;margin:0}
+.muted{color:#68736b;font-size:13px}
+.notice{background:#edf4ec;padding:12px;border-radius:9px;margin-top:10px;border-left:4px solid #203b2a}
+.warn{background:#fff8e6;padding:12px;border-radius:9px;margin-top:10px;border-left:4px solid #d97706}
+.hidden{display:none}
+.booking{border:1px solid #dce2da;border-radius:10px;padding:12px;margin:10px 0;background:#fafcfa}
+.day-head{background:#203b2a;color:#fff;padding:10px 12px;border-radius:8px;margin:16px 0 8px;font-weight:700;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;background:#fff0ce;border-radius:20px;padding:3px 8px;color:#5c4300}
+.vip{font-size:11px;background:#d1fae5;color:#065f46;border-radius:20px;padding:3px 8px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <b>ALEN</b>
+  <div>SEČENJE I CEPANJE DRVA</div>
+  <strong>1.000 din / m³ (AKCIJA)</strong>
+  <small>Opština Šid (sva mesta), Kuzmin, Sremska Rača, Martinci</small>
+  <div class="top-actions">
+    <a href="tel:0629746355">📞 Pozovi: 062 974 6355</a>
+    <a class="vb" href="viber://chat?number=%2B381629746355">💬 Viber poruka</a>
+  </div>
+  <div class="stats-bar">
+    <div><span id="statWood">0 m³</span><small>Ukupno urađeno drva</small></div>
+    <div><span id="statCust">0</span><small>Usluženih mušterija</small></div>
+  </div>
+</header>
+<main>
+<div class="tabs">
+  <button id="tabCust" onclick="show('customer')">Zakazivanje</button>
+  <button id="tabRev" class="alt" onclick="show('reviews')">Utisci</button>
+  <button id="tabAdm" class="alt" onclick="show('admin')">Administracija</button>
+</div>
+
+<section id="customer">
+<div class="card">
+  <h2>Pošaljite zahtev za termin</h2>
+  <label>Ime i prezime *</label><input id="n" placeholder="Vaše ime i prezime">
+  <label>Telefon *</label><input id="p" type="tel" placeholder="06x xxx xxxx">
+  <div class="grid">
+    <div>
+      <label>Mesto / Selo *</label>
+      <select id="village">
+        <option value="Šid">Šid</option>
+        <option value="Adaševci">Adaševci</option>
+        <option value="Bačinci">Bačinci</option>
+        <option value="Batrovci">Batrovci</option>
+        <option value="Berkasovo">Berkasovo</option>
+        <option value="Bikić Do">Bikić Do</option>
+        <option value="Bingula">Bingula</option>
+        <option value="Vašica">Vašica</option>
+        <option value="Višnjićevo">Višnjićevo</option>
+        <option value="Gibarac">Gibarac</option>
+        <option value="Erdevik">Erdevik</option>
+        <option value="Ilinci">Ilinci</option>
+        <option value="Jamena">Jamena</option>
+        <option value="Kukujevci">Kukujevci</option>
+        <option value="Ljuba">Ljuba</option>
+        <option value="Molovin">Molovin</option>
+        <option value="Morović">Morović</option>
+        <option value="Privina Glava">Privina Glava</option>
+        <option value="Sot">Sot</option>
+        <option value="Kuzmin">Kuzmin</option>
+        <option value="Sremska Rača">Sremska Rača</option>
+        <option value="Martinci">Martinci</option>
+        <option value="Ostalo">Ostalo (upišite u adresu)</option>
+      </select>
+    </div>
+    <div><label>Ulica i broj *</label><input id="a" placeholder="Npr. Maršala Tita 15"></div>
+  </div>
+  <div class="grid">
+    <div>
+      <label>Izaberite uslugu</label>
+      <select id="service" onchange="refresh()">
+        <option value="both" selected>Sečenje i cepanje – 1.000 din/m³ (AKCIJA)</option>
+        <option value="cut">Samo sečenje – 600 din/m³</option>
+        <option value="split">Samo cepanje – 700 din/m³</option>
+      </select>
+    </div>
+    <div>
+      <label>Prilaz drvima</label>
+      <select id="access">
+        <option value="Ulica / Širok prilaz">Ulica / Širok prilaz</option>
+        <option value="Dvorište / Uži prilaz">Dvorište / Uži prilaz</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid">
+    <div><label>Količina (m³) *</label><input id="q" type="number" min="1" max="35" value="10"></div>
+    <div><label>Željeni datum *</label><input id="d" type="date"></div>
+  </div>
+  <label>Slobodno vreme (07:00 – 19:00h)</label>
+  <select id="t"></select>
+  <label>Dodatna napomena</label>
+  <textarea id="note" rows="2" placeholder="Npr. deblja bukva, javiti se 15 min ranije..."></textarea>
+  <div id="calc" class="notice"></div>
+  <div id="availability" class="muted" style="margin-top:8px"></div>
+  <button id="submitBtn" style="width:100%;margin-top:10px" onclick="requestBooking()">Pošalji zahtev</button>
+  <div id="customerMsg"></div>
+</div>
+</section>
+<section id="reviews" class="hidden">
+<div class="card">
+  <h2>Ostavite utisak o našoj usluzi</h2>
+  <p class="muted">Utisak mogu ostaviti samo mušterije koje su već zakazale ili odradile termin kod nas (provera putem broja telefona).</p>
+  <label>Vaš broj telefona (sa kojim ste zakazali) *</label>
+  <input id="revPhone" type="tel" placeholder="06x xxx xxxx">
+  <label>Ocena</label>
+  <select id="revStars">
+    <option value="5">⭐⭐⭐⭐⭐ (5/5 – Odlično)</option>
+    <option value="4">⭐⭐⭐⭐ (4/5 – Vrlo dobro)</option>
+    <option value="3">⭐⭐⭐ (3/5 – Dobro)</option>
+  </select>
+  <label>Vaš komentar *</label>
+  <textarea id="revText" rows="3" placeholder="Napišite vaše iskustvo..."></textarea>
+  <button style="width:100%" onclick="addReview()">Objavi utisak</button>
+  <div id="revMsg"></div>
+</div>
+<div class="card">
+  <h2>Utisci naših mušterija</h2>
+  <div id="revList">Učitavanje...</div>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="card" id="loginCard">
+  <h2>Administracija – samo vlasnik</h2>
+  <label>PIN administratora</label>
+  <input id="pin" type="password" placeholder="Unesite PIN">
+  <button onclick="login()">Prijava</button>
+  <div id="loginMsg"></div>
+</div>
+<div id="private" class="hidden">
+  <div id="milestoneAlert"></div>
+  <div class="card">
+    <h2>Statistika urađenog posla</h2>
+    <div id="adminStats" class="notice"></div>
+  </div>
+  <div class="card">
+    <h2>Ručno zakazivanje</h2>
+    <div class="grid">
+      <div><label>Ime</label><input id="mn"></div>
+      <div><label>Telefon</label><input id="mp" type="tel"></div>
+    </div>
+    <div class="grid">
+      <div>
+        <label>Mesto / Selo</label>
+        <select id="mvillage">
+          <option value="Šid">Šid</option><option value="Adaševci">Adaševci</option><option value="Bačinci">Bačinci</option>
+          <option value="Batrovci">Batrovci</option><option value="Berkasovo">Berkasovo</option><option value="Bikić Do">Bikić Do</option>
+          <option value="Bingula">Bingula</option><option value="Vašica">Vašica</option><option value="Višnjićevo">Višnjićevo</option>
+          <option value="Gibarac">Gibarac</option><option value="Erdevik">Erdevik</option><option value="Ilinci">Ilinci</option>
+          <option value="Jamena">Jamena</option><option value="Kukujevci">Kukujevci</option><option value="Ljuba">Ljuba</option>
+          <option value="Molovin">Molovin</option><option value="Morović">Morović</option><option value="Privina Glava">Privina Glava</option>
+          <option value="Sot">Sot</option><option value="Kuzmin">Kuzmin</option><option value="Sremska Rača">Sremska Rača</option>
+          <option value="Martinci">Martinci</option><option value="Ostalo">Ostalo</option>
+        </select>
+      </div>
+      <div><label>Ulica i broj</label><input id="ma"></div>
+    </div>
+    <div class="grid">
+      <div><label>Usluga</label><select id="ms"><option value="both" selected>Sečenje i cepanje – 1.000 din/m³</option><option value="cut">Samo sečenje – 600 din/m³</option><option value="split">Samo cepanje – 700 din/m³</option></select></div>
+      <div><label>Količina (m³)</label><input id="mq" type="number" value="10"></div>
+    </div>
+    <div class="grid">
+      <div><label>Datum</label><input id="md" type="date"></div>
+      <div><label>Vreme</label><input id="mt" type="time" value="08:00"></div>
+    </div>
+    <button onclick="manualAdd()">Dodaj termin</button>
+  </div>
+  <div class="card">
+    <h2>Raspored po danima i mestima</h2>
+    <div id="all">Učitavanje...</div>
+  </div>
+</div>
+</section>
+<p class="muted" style="text-align:center">ALEN · Sečenje i cepanje drva · 062 974 6355</p>
+</main>
+<script type="module">
+const base = "https://gstatic.com";
+const { initializeApp } = await import(base + "firebase-app.js");
+const { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc } = await import(base + "firebase-firestore.js");
+
+const app = initializeApp({
+  apiKey: "AIzaSyDs9YMqTwf3F560hyXNRu8R6laLMMiGo_E",
+  authDomain: "https://firebaseapp.com",
+  projectId: "alendrva",
+  storageBucket: "alendrva.firebasestorage.app",
+  messagingSenderId: "700237763860",
+  appId: "1:700237763860:web:15e8f2559bbbc242c05e01"
+});
+
+const db = getFirestore(app);
+const col = collection(db, "rezervacije_v2");
+const revCol = collection(db, "utisci_v2");
+const NTFY = "alendrva_novo1107";
+const PIN = "1107";
+const MAX_CAP = 35;
+
+let list = [], reviews = [], open = false;
+const el = i => document.getElementById(i);
+const today = () => new Date().toISOString().slice(0, 10);
+const normPhone = p => { let d = String(p || '').replace(/\D/g, ''); return d.startsWith('381') ? '0' + d.slice(3) : d; };
+
+el('d').min = today(); el('d').value = today();
+el('md').min = today(); el('md').value = today();
+
+onSnapshot(col, s => {
+  list = s.docs.map(d => ({ id: d.id, ...d.data() }));
+  updateStats();
+  refresh();
+  if (open) render();
+});
+
+onSnapshot(revCol, s => {
+  reviews = s.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderReviews();
+});
+
+function updateStats() {
+  const doneList = list.filter(x => x.status === 'completed');
+  const totalWood = doneList.reduce((a, b) => a + Number(b.qty || 0), 0);
+  const totalCust = doneList.length;
+  const totalMoney = doneList.reduce((a, b) => a + (Number(b.qty || 0) * Number(b.rate || 1000)), 0);
+  el('statWood').textContent = totalWood + ' m³';
+  el('statCust').textContent = totalCust;
+  if (el('adminStats')) {
+    el('adminStats').innerHTML = '<b>Urađeno ukupno:</b> ' + totalWood + ' m³ · <b>Usluženo mušterija:</b> ' + totalCust + ' · <b>Ukupna zarada:</b> ' + totalMoney.toLocaleString('sr-RS') + ' din';
+  }
+}
+
+window.show = s => {
+  ['customer', 'reviews', 'admin'].forEach(id => el(id).classList.toggle('hidden', id !== s));
+  el('tabCust').className = s === 'customer' ? '' : 'alt';
+  el('tabRev').className = s === 'reviews' ? '' : 'alt';
+  el('tabAdm').className = s === 'admin' ? '' : 'alt';
+};
+
+const calcMins = q => Math.round((Number(q) || 0) * 14);
+const formatDur = mins => {
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return (h ? h + 'h ' : '') + (m ? m + 'min' : (h ? '' : '0min'));
+};
+const rate = () => ({ cut: 600, split: 700, both: 1000 })[el('service').value] || 1000;
+const sName = () => ({ cut: 'Samo sečenje', split: 'Samo cepanje', both: 'Sečenje i cepanje (akcija)' })[el('service').value] || 'Sečenje i cepanje';
+const usedOnDate = d => list.filter(x => x.date === d && x.status !== 'rejected').reduce((a, b) => a + Number(b.qty || 0), 0);
+
+function nextFreeDate(startStr, needQty) {
+  let dt = new Date(startStr + 'T12:00:00');
+  for (let i = 1; i <= 60; i++) {
+    dt.setDate(dt.getDate() + 1);
+    let ds = dt.toISOString().slice(0, 10);
+    if (usedOnDate(ds) + needQty <= MAX_CAP) return ds;
+  }
+  return '';
+}
+
+function updateSlots() {
+  const d = el('d').value, q = +el('q').value || 5, needMins = calcMins(q);
+  const dayBookings = list.filter(x => x.date === d && x.status !== 'rejected').map(x => {
+    const [hh, mm] = (x.time || '08:00').split(':').map(Number);
+    const start = hh * 60 + mm;
+    return { start, end: start + calcMins(x.qty || 5) };
+  });
+  let opts = '';
+  for (let h = 7; h <= 18; h++) {
+    const start = h * 60, end = start + needMins;
+    if (end > 19 * 60) continue;
+    const overlap = dayBookings.some(b => start < b.end && end > b.start);
+    if (!overlap) {
+      const lbl = String(h).padStart(2, '0') + ':00';
+      opts += '<option value="' + lbl + '">' + lbl + 'h (slobodno)</option>';
+    }
+  }
+  el('t').innerHTML = opts || '<option value="">Nema slobodnih termina ovog dana</option>';
+}
+
+window.refresh = () => {
+  let q = +el('q').value || 0, d = el('d').value, free = Math.max(0, MAX_CAP - usedOnDate(d));
+  el('calc').innerHTML = '⏱ Okvirno trajanje: <b>' + formatDur(calcMins(q)) + '</b> (norma 5m³ = 70min)<br>💰 Cena: <b>' + (q * rate()).toLocaleString('sr-RS') + ' din</b> (' + rate() + ' din/m³)';
+  updateSlots();
+  if (d) {
+    if (free < q) {
+      const altD = nextFreeDate(d, q);
+      el('availability').innerHTML = '<span style="color:#a33b32;font-weight:700">Za ' + d + ' preostalo samo ' + free + ' m³ (kapacitet ' + MAX_CAP + ' m³).</span>' + (altD ? '<br>Prvi sledeći slobodan dan: <button type="button" class="alt" style="padding:4px 8px;font-size:12px" onclick="el(\'d\').value=\'' + altD + '\';refresh()">Izaberi ' + altD + '</button>' : '');
+    } else {
+      el('availability').textContent = 'Za datum ' + d + ': zauzeto ' + usedOnDate(d) + ' m³, slobodno još ' + free + ' m³.';
+    }
+  }
+};
+
+el('q').oninput = refresh;
+el('d').onchange = refresh;
+refresh();
+
+const say = (i, s) => { el(i).innerHTML = '<div class="notice">' + s + '</div>'; };
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function notify(title, msg, prio = "high") {
+  try {
+    await fetch("https://ntfy.sh" + NTFY, {
+      method: "POST",
+      headers: { "Title": title, "Priority": prio },
+      body: msg
+    });
+  } catch (e) {}
+}
+window.requestBooking = async () => {
+  const btn = el('submitBtn');
+  let b = {
+    createdAt: Date.now(), name: el('n').value.trim(), phone: el('p').value.trim(),
+    village: el('village').value, address: el('a').value.trim(), access: el('access').value,
+    qty: +el('q').value, service: sName(), rate: rate(), date: el('d').value,
+    time: el('t').value, note: el('note').value.trim(), status: 'pending'
+  };
+  if (!b.name || !b.phone || !b.address || !b.date || b.qty < 1) return say('customerMsg', 'Popunite sva obavezna polja (*).');
+  if (!b.time) return say('customerMsg', 'Izaberite slobodan termin ili drugi datum.');
+  if (usedOnDate(b.date) + b.qty > MAX_CAP) return say('customerMsg', 'Prekoračen dnevni kapacitet od ' + MAX_CAP + ' m³. Izaberite drugi dan.');
+  
+  btn.disabled = true; btn.textContent = 'Slanje zahteva...';
+  try {
+    await addDoc(col, b);
+    await notify("Novi zahtev: " + b.village, b.name + " (" + b.qty + " m3) - " + b.date + " u " + b.time + "h, " + b.village + " (" + b.address + "), tel: " + b.phone);
+    const shareTxt = encodeURIComponent("Preporuka za sečenje i cepanje drva (ALEN – Šid i okolina, akcija 1.000 din/m³). Zakažite online: " + window.location.href);
+    say('customerMsg', '<b>✅ Zahtev je uspešno podnet!</b><br>Termin: <b>' + b.date + ' u ' + b.time + 'h</b> (' + b.village + ', ' + b.qty + ' m³).<br>Dobićete poruku (Viber/WhatsApp/SMS) čim potvrdimo raspored.<br><br><a class="vb" style="display:inline-block;padding:8px 12px;border-radius:8px;color:#fff;text-decoration:none;font-size:13px" href="viber://forward?text=' + shareTxt + '">📲 Preporuči prijatelju na Viber</a>');
+    el('n').value = ''; el('p').value = ''; el('a').value = ''; el('note').value = '';
+  } catch (e) {
+    say('customerMsg', 'Greška: ' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Pošalji zahtev';
+  }
+};
+
+window.addReview = async () => {
+  const ph = normPhone(el('revPhone').value), txt = el('revText').value.trim(), stars = +el('revStars').value;
+  if (!ph || !txt) return say('revMsg', 'Unesite broj telefona i komentar.');
+  const match = list.find(x => normPhone(x.phone) === ph && (x.status === 'accepted' || x.status === 'completed'));
+  if (!match) return say('revMsg', '❌ Ovaj broj telefona nije pronađen među potvrđenim/urađenim terminima. Utisak mogu ostaviti samo naše mušterije.');
+  await addDoc(revCol, { createdAt: Date.now(), name: match.name, village: match.village || '', stars, text: txt });
+  el('revPhone').value = ''; el('revText').value = '';
+  say('revMsg', '✅ Hvala! Vaš utisak je uspešno objavljen.');
+};
+
+function renderReviews() {
+  el('revList').innerHTML = reviews.length ? reviews.slice().sort((a, b) => b.createdAt - a.createdAt).map(r =>
+    '<div class="booking"><b>' + esc(r.name) + '</b> ' + (r.village ? '(' + esc(r.village) + ')' : '') + ' · ' + '⭐'.repeat(r.stars || 5) + '<p style="margin:6px 0 0">' + esc(r.text) + '</p></div>'
+  ).join('') : 'Još nema objavljenih utisaka. Budite prvi!';
+}
+
+window.login = () => {
+  if (el('pin').value === PIN) { open = true; el('loginCard').classList.add('hidden'); el('private').classList.remove('hidden'); updateStats(); render(); }
+  else say('loginMsg', 'Pogrešan PIN.');
+};
+window.manualAdd = async () => {
+  if (!open) return;
+  let b = {
+    createdAt: Date.now(), name: el('mn').value.trim(), phone: el('mp').value.trim(),
+    village: el('mvillage').value, address: el('ma').value.trim(), access: 'Ručni unos',
+    qty: +el('mq').value, service: ({ cut: 'Samo sečenje', split: 'Samo cepanje', both: 'Sečenje i cepanje (akcija)' })[el('ms').value],
+    rate: ({ cut: 600, split: 700, both: 1000 })[el('ms').value], date: el('md').value, time: el('mt').value, status: 'accepted', note: 'Ručno dodato'
+  };
+  if (!b.name || !b.date || b.qty < 1) return alert('Unesite ime, datum i količinu.');
+  await addDoc(col, b);
+  el('mn').value = ''; el('mp').value = ''; el('ma').value = ''; alert('Termin dodat.');
+};
+
+window.wa = (p, t) => { let ph = String(p || '').replace(/\D/g, ''); if (ph.startsWith('0')) ph = '381' + ph.slice(1); window.open("https://wa.me" + ph + '?text=' + encodeURIComponent(t), '_blank'); };
+window.vb = (t) => { window.open("viber://forward?text=" + encodeURIComponent(t), '_self'); };
+window.sms = (p, t) => { window.open('sms:' + p + '?body=' + encodeURIComponent(t), '_self'); };
+window.openMap = (v, a) => { window.open("https://google.com" + encodeURIComponent(a + ", " + v + ", Srbija"), '_blank'); };
+
+window.approve = async id => { let b = list.find(x => x.id === id); await updateDoc(doc(db, 'rezervacije_v2', id), { status: 'accepted', lastMessage: 'Poštovani ' + b.name + ', vaš zahtev je ODOBREN! Termin: ' + b.date + ' u ' + b.time + 'h (' + b.village + ', ' + b.address + ' – ' + b.service + ', ' + b.qty + ' m³). ALEN – Sečenje i cepanje drva.' }); };
+window.reject = async id => { let b = list.find(x => x.id === id); await updateDoc(doc(db, 'rezervacije_v2', id), { status: 'rejected', lastMessage: 'Poštovani ' + b.name + ', nažalost vaš zahtev za ' + b.date + ' nije prihvaćen zbog popunjenosti kapaciteta. Javite se za drugi termin. ALEN' }); };
+window.propose = async id => { let b = list.find(x => x.id === id), d = el('nd' + id).value, t = el('nt' + id).value; if (!d || !t) return alert('Izaberite datum i vreme.'); await updateDoc(doc(db, 'rezervacije_v2', id), { proposedDate: d, proposedTime: t, status: 'alternative', lastMessage: 'Poštovani ' + b.name + ', termin ' + b.date + ' je zauzet, pa vam predlažemo novi termin: ' + d + ' u ' + t + 'h. Javite da li vam odgovara. ALEN' }); };
+window.confirmAlt = async id => { let b = list.find(x => x.id === id); await updateDoc(doc(db, 'rezervacije_v2', id), { date: b.proposedDate, time: b.proposedTime, status: 'accepted', lastMessage: 'Poštovani ' + b.name + ', potvrđujemo dogovoreni termin: ' + b.proposedDate + ' u ' + b.proposedTime + 'h. Vidimo se! ALEN' }); };
+
+window.markDone = async id => {
+  let b = list.find(x => x.id === id);
+  if (!confirm('Označiti da je urađeno ' + b.qty + ' m³ za ' + b.name + '?')) return;
+  const prevDone = list.filter(x => x.status === 'completed').length;
+  await updateDoc(doc(db, 'rezervacije_v2', id), { status: 'completed' });
+  const newCount = prevDone + 1;
+  if (newCount % 100 === 0) {
+    const alertTxt = '🎉 ČESTITAMO! ' + b.name + ' (' + b.village + ', tel: ' + b.phone + ') je vaša ' + newCount + '. URAĐENA MUŠTERIJA! Vreme je za nagradu!';
+    el('milestoneAlert').innerHTML = '<div class="warn" style="font-size:16px;font-weight:700">' + alertTxt + '</div>';
+    await notify('🎉 ' + newCount + '. MUŠTERIJA!', alertTxt, "urgent");
+    alert(alertTxt);
+  }
+};
+
+window.del = async id => { if (confirm('Trajno obrisati ovaj zapis?')) await deleteDoc(doc(db, 'rezervacije_v2', id)); };
+
+function render() {
+  if (!open) return;
+  const sorted = list.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const groups = {};
+  sorted.forEach(b => { (groups[b.date] = groups[b.date] || []).push(b); });
+
+  let html = '';
+  for (const date of Object.keys(groups)) {
+    const items = groups[date];
+    const dayWood = items.filter(x => x.status !== 'rejected').reduce((a, b) => a + Number(b.qty || 0), 0);
+    const dayMoney = items.filter(x => x.status !== 'rejected').reduce((a, b) => a + (Number(b.qty || 0) * Number(b.rate || 1000)), 0);
+    const places = [...new Set(items.filter(x => x.status !== 'rejected').map(x => x.village).filter(Boolean))].join(', ');
+    html += '<div class="day-head"><span>📅 ' + date + ' (' + (places || 'Razna mesta') + ')</span><span>' + dayWood + '/' + MAX_CAP + ' m³ · ' + dayMoney.toLocaleString('sr-RS') + ' din</span></div>';
+
+    items.forEach(b => {
+      const stMap = { pending: '⏳ Čeka odobrenje', accepted: '✅ Odobreno', rejected: '❌ Odbijeno', alternative: '🔄 Čeka dogovor', completed: '🏆 URAĐENO' };
+      const st = stMap[b.status] || b.status;
+      const pastCount = list.filter(x => normPhone(x.phone) === normPhone(b.phone) && x.status !== 'rejected').length;
+      const vipBadge = pastCount > 1 ? '<span class="vip">⭐ Stalna mušterija (' + pastCount + 'x)</span>' : '';
+      const sm = esc(b.lastMessage || '').replace(/'/g, "\\'");
+
+      html += '<div class="booking"><b>' + esc(b.name) + ' · ' + b.qty + ' m³</b> <span class="badge">' + st + '</span> ' + vipBadge + '<p class="muted">⏰ <b>' + b.time + 'h</b> (~' + formatDur(calcMins(b.qty)) + ') · 📞 <a href="tel:' + esc(b.phone) + '">' + esc(b.phone) + '</a><br>📍 <b>' + esc(b.village || '') + '</b>, ' + esc(b.address) + ' (' + esc(b.access || '') + ')<br>🪚 ' + esc(b.service) + ' · 💰 <b>' + (b.qty * (b.rate || 1000)).toLocaleString('sr-RS') + ' din</b>' + (b.note ? '<br>📝 ' + esc(b.note) : '') + '</p>';
+      html += '<button class="map" onclick="openMap(\'' + esc(b.village || '') + '\',\'' + esc(b.address) + '\')">🗺️ Mapa / Navigacija</button>';
+
+      if (b.status === 'pending') {
+        html += '<button onclick="approve(\'' + b.id + '\')">Odobri</button><button class="red" onclick="reject(\'' + b.id + '\')">Odbij</button><div style="margin-top:8px;padding-top:8px;border-top:1px dashed #ccc"><label>Predloži drugi termin:</label><div class="grid"><input type="date" id="nd' + b.id + '" min="' + today() + '" value="' + b.date + '"><input type="time" id="nt' + b.id + '" value="' + b.time + '"></div><button class="alt" onclick="propose(\'' + b.id + '\')">Sačuvaj predlog i poruku</button></div>';
+      }
+      if (b.status === 'alternative') {
+        html += '<div class="notice">Predloženo: <b>' + b.proposedDate + ' u ' + b.proposedTime + 'h</b></div><button onclick="confirmAlt(\'' + b.id + '\')">Potvrdi dogovoreno</button><button class="red" onclick="reject(\'' + b.id + '\')">Odbij</button>';
+      }
+      if (b.status === 'accepted') {
+        html += '<button class="done" onclick="markDone(\'' + b.id + '\')">🏆 Označi kao URAĐENO</button>';
+      }
+      if (b.lastMessage) {
+        html += '<div class="notice"><b>Poruka za mušteriju:</b><br>' + esc(b.lastMessage) + '<br><br>';
+        html += '<button class="vb" onclick="vb(\'' + sm + '\')">Viber</button>';
+        html += '<button class="wa" onclick="wa(\'' + esc(b.phone) + '\',\'' + sm + '\')">WhatsApp</button>';
+        html += '<button class="alt" onclick="sms(\'' + esc(b.phone) + '\',\'' + sm + '\')">SMS</button></div>';
+      }
+      html += '<div style="text-align:right;margin-top:6px"><button class="alt" style="font-size:12px;padding:5px 9px" onclick="del(\'' + b.id + '\')">Obriši</button></div></div>';
+    });
+  }
+  el('all').innerHTML = html || 'Još nema zahteva.';
+}
+</script>
+</body>
+</html>
