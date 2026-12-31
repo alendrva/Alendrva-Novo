@@ -137,11 +137,14 @@ button:disabled{opacity:.6}
   <label>Vaš broj telefona (sa kojim ste zakazali) *</label>
   <input id="revPhone" type="tel" placeholder="06x xxx xxxx">
   <label>Ocena</label>
-  <select id="revStars">
+    <select id="revStars">
     <option value="5">⭐⭐⭐⭐⭐ (5/5 – Odlično)</option>
     <option value="4">⭐⭐⭐⭐ (4/5 – Vrlo dobro)</option>
     <option value="3">⭐⭐⭐ (3/5 – Dobro)</option>
-  </select>
+    <option value="2">⭐⭐ (2/5 – Loše)</option>
+    <option value="1">⭐ (1/5 – Veoma loše)</option>
+    </select>
+    
   <label>Vaš komentar *</label>
   <textarea id="revText" rows="3" placeholder="Napišite vaše iskustvo..."></textarea>
   <button style="width:100%" onclick="addReview()">Objavi utisak</button>
