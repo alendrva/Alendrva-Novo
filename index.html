@@ -338,11 +338,15 @@ const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 async function notify(title, msg) {
   try {
-    const baseNtfy = "https://" + "ntfy.sh/" + NTFY + "/publish";
-    const url = baseNtfy + "?title=" + encodeURIComponent(title) + "&priority=urgent&message=" + encodeURIComponent(msg);
+    const tgToken = "9209964147:AAGQ6kPQvsKuZrC0V36orJgtcP1-WIKyb5o";
+    const tgChat = "5730168965";
+    const tgHost = "api.telegram" + ".org/bot" + tgToken + "/sendMessage";
+    const text = "🪵 " + title + "\n" + msg;
+    const url = "https://" + tgHost + "?chat_id=" + tgChat + "&text=" + encodeURIComponent(text);
     await fetch(url, { mode: "no-cors" });
   } catch (e) {}
 }
+  
 
 window.requestBooking = async () => {
   const btn = el('submitBtn');
