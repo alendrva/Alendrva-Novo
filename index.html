@@ -338,18 +338,11 @@ const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 async function notify(title, msg) {
   try {
-    const ntfyUrl = "https://" + "ntfy.sh/" + NTFY;
-    const params = new URLSearchParams();
-    params.append("title", title);
-    params.append("message", msg);
-    await fetch(ntfyUrl, {
-      method: "POST",
-      mode: "no-cors",
-      body: params
-    });
+    const baseNtfy = "https://" + "ntfy.sh/" + NTFY + "/publish";
+    const url = baseNtfy + "?title=" + encodeURIComponent(title) + "&priority=urgent&message=" + encodeURIComponent(msg);
+    await fetch(url, { mode: "no-cors" });
   } catch (e) {}
 }
-  
 
 window.requestBooking = async () => {
   const btn = el('submitBtn');
