@@ -342,11 +342,10 @@ async function notify(title, msg) {
     const tgChat = "5730168965";
     const tgHost = "api.telegram" + ".org/bot" + tgToken + "/sendMessage";
     const text = "🪵 " + title + "\n" + msg;
-    const url = "https://" + tgHost + "?chat_id=" + tgChat + "&text=" + encodeURIComponent(text);
+    const url = "https://" + tgHost + "?chat_id=" + tgChat + "&disable_notification=false&text=" + encodeURIComponent(text);
     await fetch(url, { mode: "no-cors" });
   } catch (e) {}
 }
-  
 
 window.requestBooking = async () => {
   const btn = el('submitBtn');
