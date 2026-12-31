@@ -339,13 +339,17 @@ const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 async function notify(title, msg) {
   try {
     const ntfyUrl = "https://" + "ntfy.sh/" + NTFY;
+    const params = new URLSearchParams();
+    params.append("title", title);
+    params.append("message", msg);
     await fetch(ntfyUrl, {
       method: "POST",
       mode: "no-cors",
-      body: title + " - " + msg
+      body: params
     });
   } catch (e) {}
 }
+  
 
 window.requestBooking = async () => {
   const btn = el('submitBtn');
@@ -383,16 +387,21 @@ window.addReview = async () => {
   say('revMsg', '✅ Hvala! Vaš utisak je uspešno objavljen.');
 };
 
+window.delRev = async id => {
+  if (confirm('Trajno obrisati ovaj utisak?')) await deleteDoc(doc(db, 'utisci_v2', id));
+};
+
 function renderReviews() {
   el('revList').innerHTML = reviews.length ? reviews.slice().sort((a, b) => b.createdAt - a.createdAt).map(r =>
-    '<div class="booking"><b>' + esc(r.name) + '</b> ' + (r.village ? '(' + esc(r.village) + ')' : '') + ' · ' + '⭐'.repeat(r.stars || 5) + '<p style="margin:6px 0 0">' + esc(r.text) + '</p></div>'
+    '<div class="booking"><b>' + esc(r.name) + '</b> ' + (r.village ? '(' + esc(r.village) + ')' : '') + ' · ' + '⭐'.repeat(r.stars || 5) + '<p style="margin:6px 0 0">' + esc(r.text) + '</p>' + (open ? '<div style="text-align:right;margin-top:6px"><button class="red" style="font-size:12px;padding:5px 9px" onclick="delRev(\'' + r.id + '\')">Obriši utisak</button></div>' : '') + '</div>'
   ).join('') : 'Još nema objavljenih utisaka. Budite prvi!';
 }
-
+  
 window.login = () => {
-  if (el('pin').value === PIN) { open = true; el('loginCard').classList.add('hidden'); el('private').classList.remove('hidden'); updateStats(); render(); }
+  if (el('pin').value === PIN) { open = true; el('loginCard').classList.add('hidden'); el('private').classList.remove('hidden'); updateStats(); render(); renderReviews(); }
   else say('loginMsg', 'Pogrešan PIN.');
 };
+  
 window.manualAdd = async () => {
   if (!open) return;
   let b = {
